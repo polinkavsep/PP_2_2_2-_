@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars List</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .navigation {
+            text-align: center;
+            margin: 20px;
+        }
+        .navigation a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #0066cc;
+        }
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="navigation">
+    <h2>Car List</h2>
+    <a th:href="@{/cars(count=2)}">Show 2 cars</a> |
+    <a th:href="@{/cars(count=3)}">Show 3 cars</a> |
+    <a th:href="@{/cars(count=5)}">Show all cars</a> |
+    <a th:href="@{/}">Home</a>
+</div>
+
+<div>
+    <table>
+        <thead>
+        <tr>
+            <th scope="col">Brand</th>
+            <th scope="col">Model</th>
+            <th scope="col">Year</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="car : ${cars}">
+            <td th:text="${car.brand}">Brand</td>
+            <td th:text="${car.model}">Model</td>
+            <td th:text="${car.year}">Year</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="navigation">
+    <p>Showing <strong th:text="${cars.size()}">0</strong> cars</p>
+</div>
+</body>
+</html>
